@@ -369,19 +369,11 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.92);ba
         <div class="field"><label for="fName">Full name *</label><input id="fName" name="name" type="text" autocomplete="name" maxlength="80" required><span class="err" id="eName"></span></div>
         <div class="field"><label for="fPhone">Mobile number *</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit number" maxlength="18" required><span class="err" id="ePhone"></span></div>
       </div>
-      <div class="field"><label for="fEmail">Email (optional)</label><input id="fEmail" name="email" type="email" autocomplete="email" maxlength="100"><span class="err" id="eEmail"></span></div>
-      <div class="field"><label for="fAddr">Full address *</label><textarea id="fAddr" name="address" autocomplete="street-address" maxlength="300" placeholder="House no., street, area, landmark" required></textarea><span class="err" id="eAddr"></span></div>
-      <div class="two">
-        <div class="field"><label for="fCity">City *</label><input id="fCity" name="city" type="text" autocomplete="address-level2" maxlength="60" required><span class="err" id="eCity"></span></div>
-        <div class="field"><label for="fPin">Pincode *</label><input id="fPin" name="pincode" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" required><span class="err" id="ePin"></span></div>
-      </div>
-      <div class="field"><label for="fState">State</label><input id="fState" name="state" type="text" autocomplete="address-level1" maxlength="60"></div>
-      <div class="field"><label for="fNotes">Gift message / notes (optional)</label><textarea id="fNotes" name="notes" maxlength="300" style="min-height:64px"></textarea></div>
       <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" id="fHp" tabindex="-1" autocomplete="off"></label></div>
 
       <div class="total"><span>Total</span><strong id="mTotal"></strong></div>
-      <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%"><span class="spinner" aria-hidden="true"></span><span id="submitTxt">Confirm Order</span></button>
-      <p class="note">Payment is arranged with you after we confirm your order.</p>
+      <button type="submit" class="btn btn-wa" id="submitBtn" style="width:100%"><span class="spinner" aria-hidden="true"></span><span id="submitTxt">Order on WhatsApp</span></button>
+      <p class="note">You will be taken straight to WhatsApp to confirm address and payment with us.</p>
     </form>
 
     <div class="done" id="done" tabindex="-1">
@@ -405,9 +397,9 @@ const CONFIG = {
   brand: { name: "Kreative Roots", by: "BY RICHA", tagline: "Simple. Elegant, Uniquely Yours." },
 
   contact: {
-    phoneDisplay:   "+91 7828254915",   // shown on the site
-    phoneDial:      "+917828254915",     // used for tap-to-call (with country code)
-    whatsappNumber: "917828254915",      // digits only, country code first, no + or spaces
+    phoneDisplay:   "+91 98765 43210",   // shown on the site
+    phoneDial:      "+919876543210",     // used for tap-to-call (with country code)
+    whatsappNumber: "919876543210",      // digits only, country code first, no + or spaces
     email:          "hello@kreativeroots.in",
     instagram:      ""                   // e.g. "https://instagram.com/yourhandle" (leave "" to hide)
   },
@@ -416,18 +408,15 @@ const CONFIG = {
 
   /* ORDER DELIVERY
      endpoint : your REST API / webhook URL that accepts a POST.
-                Leave "" and orders are sent to your WhatsApp instead (safe fallback).
+                Optional. Every order opens WhatsApp for the customer; if this is set, a copy is also POSTed here.
      mode     : "json" -> standard JSON POST (your server must allow CORS from this site).
                 "text" -> sends JSON as text/plain with no-cors; use this for Google Apps Script
                           web apps and webhook services that do not send CORS headers.
-     headers  : optional extra headers for "json" mode, e.g. { "Authorization": "Bearer xyz" }
-     whatsappCopy : after a successful submit, show a "Confirm on WhatsApp" button. */
+     headers  : optional extra headers for "json" mode, e.g. { "Authorization": "Bearer xyz" } */
   order: {
     endpoint: "",
     mode: "json",
     headers: {},
-    timeoutMs: 15000,
-    whatsappCopy: true,
     maxQuantity: 50
   }
 };
@@ -569,7 +558,7 @@ const PRODUCTS = [
 
   /* ---------- Order modal ---------- */
   var overlay = $("overlay"), modal = $("modal"), form = $("orderForm");
-  var current = null, lastFocus = null, submitting = false, lastPayload = null;
+  var current = null, lastFocus = null, submitting = false;
 
   function clampQty(v) {
     var n = parseInt(v, 10);
@@ -587,13 +576,13 @@ const PRODUCTS = [
     if (inp) { if (msg) inp.setAttribute("aria-invalid", "true"); else inp.removeAttribute("aria-invalid"); }
   }
   function clearErrors() {
-    [["fQty","eQty"],["fName","eName"],["fPhone","ePhone"],["fEmail","eEmail"],["fAddr","eAddr"],["fCity","eCity"],["fPin","ePin"]].forEach(function (p) { setErr(p[0], p[1], ""); });
+    [["fQty","eQty"],["fName","eName"],["fPhone","ePhone"]].forEach(function (p) { setErr(p[0], p[1], ""); });
     $("alertBox").className = "alert bad"; $("alertBox").textContent = "";
   }
 
   function openOrder(p, trigger) {
     current = p; lastFocus = trigger || document.activeElement;
-    form.reset(); clearErrors(); lastPayload = null;
+    form.reset(); clearErrors();
     form.style.display = ""; $("done").classList.remove("show");
     $("mTitle").textContent = "Place your order";
     $("sName").textContent = p.name;
@@ -629,13 +618,12 @@ const PRODUCTS = [
   $("qPlus").addEventListener("click", function () { $("fQty").value = clampQty(clampQty($("fQty").value) + 1); updateTotal(); });
   $("fQty").addEventListener("input", updateTotal);
   $("fQty").addEventListener("blur", function () { $("fQty").value = clampQty($("fQty").value); updateTotal(); });
-  $("fPin").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 6); });
 
   function setLoading(on) {
     submitting = on;
     $("submitBtn").disabled = on;
     $("submitBtn").classList.toggle("loading", on);
-    $("submitTxt").textContent = on ? "Sending your order..." : "Confirm Order";
+    $("submitTxt").textContent = on ? "Opening WhatsApp..." : "Order on WhatsApp";
   }
 
   function cleanPhone(v) {
@@ -648,16 +636,11 @@ const PRODUCTS = [
     clearErrors();
     var ok = true, first = null;
     function bad(i, e, m) { setErr(i, e, m); ok = false; if (!first) first = $(i); }
-    var name = $("fName").value.trim(), phone = cleanPhone($("fPhone").value), email = $("fEmail").value.trim();
-    var addr = $("fAddr").value.trim(), city = $("fCity").value.trim(), pin = $("fPin").value.trim();
+    var name = $("fName").value.trim(), phone = cleanPhone($("fPhone").value);
     var qRaw = parseInt($("fQty").value, 10);
     if (!isFinite(qRaw) || qRaw < 1 || qRaw > CONFIG.order.maxQuantity) bad("fQty", "eQty", "Choose a quantity between 1 and " + CONFIG.order.maxQuantity + ".");
     if (name.length < 2) bad("fName", "eName", "Please enter your name.");
     if (!/^[6-9]\d{9}$/.test(phone)) bad("fPhone", "ePhone", "Enter a valid 10-digit mobile number.");
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) bad("fEmail", "eEmail", "Enter a valid email or leave it blank.");
-    if (addr.length < 10) bad("fAddr", "eAddr", "Please enter your complete address.");
-    if (city.length < 2) bad("fCity", "eCity", "Please enter your city.");
-    if (!/^\d{6}$/.test(pin)) bad("fPin", "ePin", "Enter a 6-digit pincode.");
     if (first) first.focus();
     return ok;
   }
@@ -672,9 +655,7 @@ const PRODUCTS = [
       product: { id: current.id, name: current.name, price: Number(current.price), currency: "INR" },
       quantity: q,
       total: Number(current.price) * q,
-      customer: { name: $("fName").value.trim(), phone: cleanPhone($("fPhone").value), email: $("fEmail").value.trim() },
-      address: { line: $("fAddr").value.trim(), city: $("fCity").value.trim(), state: $("fState").value.trim(), pincode: $("fPin").value.trim() },
-      notes: $("fNotes").value.trim()
+      customer: { name: $("fName").value.trim(), phone: cleanPhone($("fPhone").value) }
     };
   }
 
@@ -685,9 +666,8 @@ const PRODUCTS = [
       "Quantity: " + o.quantity + "\n" +
       "Total: " + CONFIG.currency + o.total.toLocaleString("en-IN") + "\n" +
       "Name: " + o.customer.name + "\n" +
-      "Phone: " + o.customer.phone + "\n" +
-      "Address: " + o.address.line + ", " + o.address.city + (o.address.state ? ", " + o.address.state : "") + " - " + o.address.pincode +
-      (o.notes ? "\nNotes: " + o.notes : "");
+      "Phone: " + o.customer.phone + "\n\n" +
+      "Please confirm availability, delivery address and payment details.";
   }
 
   function endpointReady() {
@@ -695,50 +675,35 @@ const PRODUCTS = [
     return /^https?:\/\//i.test(u);
   }
 
+  /* Background copy to your server (optional). Never blocks the WhatsApp redirect. */
   function sendOrder(payload) {
-    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, CONFIG.order.timeoutMs);
-    var url = CONFIG.order.endpoint.trim();
-    var body = JSON.stringify(payload);
-    var req;
-    if (CONFIG.order.mode === "text") {
-      req = fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body, signal: ctrl ? ctrl.signal : undefined })
-        .then(function () { return true; });
-    } else {
-      var headers = Object.assign({ "Content-Type": "application/json" }, CONFIG.order.headers || {});
-      req = fetch(url, { method: "POST", headers: headers, body: body, signal: ctrl ? ctrl.signal : undefined })
-        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return true; });
-    }
-    return req.then(function (v) { clearTimeout(timer); return v; }, function (e) { clearTimeout(timer); throw e; });
+    try {
+      var url = CONFIG.order.endpoint.trim(), body = JSON.stringify(payload), opts;
+      if (CONFIG.order.mode === "text") {
+        opts = { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body, keepalive: true };
+      } else {
+        opts = { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, CONFIG.order.headers || {}), body: body, keepalive: true };
+      }
+      fetch(url, opts).catch(function () {});
+    } catch (err) { /* ignore: WhatsApp is the primary channel */ }
   }
 
-  function showDone(o, viaServer) {
+  function openWhatsApp(url) {
+    var a = document.createElement("a");
+    a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }
+
+  function showDone(o, url) {
     form.style.display = "none";
     var d = $("done"); d.classList.add("show");
-    $("mTitle").textContent = viaServer ? "Order received" : "Almost there";
+    $("mTitle").textContent = "Almost there";
     $("doneTitle").textContent = "Thank you, " + o.customer.name.split(" ")[0] + "!";
-    $("doneMsg").textContent = viaServer
-      ? "Your order has been placed. We will contact you shortly to confirm details and payment."
-      : "Tap the button below to send your order to us on WhatsApp and we will confirm it right away.";
+    $("doneMsg").textContent = "We're opening WhatsApp with your order. If it didn't open, tap the button below.";
     $("doneId").textContent = o.orderId;
-    var wa = $("doneWa");
-    wa.href = waLink(orderText(o));
-    wa.textContent = viaServer ? "Confirm on WhatsApp" : "Send order on WhatsApp";
-    wa.style.display = (viaServer && !CONFIG.order.whatsappCopy) ? "none" : "";
+    $("doneWa").href = url;
+    $("doneWa").textContent = "Open WhatsApp";
     setTimeout(function () { d.focus(); }, 30);
-  }
-
-  function showFailure(o) {
-    var box = $("alertBox");
-    box.textContent = "";
-    box.appendChild(document.createTextNode("We couldn't send your order just now. Please check your connection and try again, or send it directly on WhatsApp."));
-    box.appendChild(document.createElement("br"));
-    var a = document.createElement("a");
-    a.className = "btn btn-wa"; a.href = waLink(orderText(o)); a.target = "_blank"; a.rel = "noopener noreferrer";
-    a.textContent = "Send order on WhatsApp";
-    box.appendChild(a);
-    box.className = "alert bad show";
-    box.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
   form.addEventListener("submit", function (e) {
@@ -746,24 +711,12 @@ const PRODUCTS = [
     if (submitting || !current) return;
     if ($("fHp").value) { closeOrder(); return; } /* bot trap */
     if (!validate()) return;
-    var payload = lastPayload && lastPayload._sig === signature() ? lastPayload : buildPayload();
-    payload._sig = undefined; delete payload._sig;
-    lastPayload = payload; lastPayload._sig = signature();
-
-    if (!endpointReady()) { showDone(payload, false); return; }
-
-    setLoading(true);
-    var sendable = JSON.parse(JSON.stringify(payload));
-    delete sendable._sig;
-    sendOrder(sendable).then(function () {
-      setLoading(false); showDone(sendable, true); lastPayload = null;
-    }).catch(function () {
-      setLoading(false); showFailure(sendable);
-    });
+    var payload = buildPayload();
+    var url = waLink(orderText(payload));
+    if (endpointReady()) sendOrder(payload);
+    openWhatsApp(url);   /* runs inside the tap, so mobile browsers don't block it */
+    showDone(payload, url);
   });
-  function signature() {
-    return [current && current.id, $("fQty").value, $("fName").value, $("fPhone").value, $("fAddr").value, $("fCity").value, $("fPin").value].join("|");
-  }
 
   /* ---------- Init ---------- */
   applyConfig();
