@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer" >
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kreative Roots BY RICHA | Handmade Diwali Gifts, Candles & Diyas</title>
 <meta name="description" content="Simple. Elegant, Uniquely Yours. Handmade Diwali gifts, scented candles and hand-painted diyas by Richa.">
@@ -114,9 +115,11 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.92);ba
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.5rem}
 .card{background:var(--white);border-radius:var(--radius);overflow:hidden;border:1px solid var(--beige);box-shadow:0 4px 14px rgba(75,93,67,.06);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
 .card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
-.card .img{position:relative;aspect-ratio:1/1;background:var(--beige);overflow:hidden}
-.card .img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.card:hover .img img{transform:scale(1.05)}
+.card .img{position:relative;display:block;width:100%;padding:0;border:0;aspect-ratio:4/5;background:linear-gradient(160deg,var(--beige),var(--white));overflow:hidden;cursor:zoom-in}
+.card .img img{width:100%;height:100%;object-fit:contain;transition:transform .5s}
+.card:hover .img img{transform:scale(1.03)}
+.view-chip{position:absolute;right:.7rem;bottom:.7rem;display:inline-flex;align-items:center;gap:.35rem;background:rgba(255,253,248,.94);color:var(--forest-dark);font-size:.78rem;font-weight:500;padding:.35rem .8rem;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.15);pointer-events:none}
+.photo-count{position:absolute;left:.7rem;bottom:.7rem;background:rgba(47,58,44,.78);color:#fff;font-size:.75rem;padding:.25rem .65rem;border-radius:999px;pointer-events:none}
 .badge{position:absolute;top:.8rem;left:.8rem;background:var(--clay);color:#fff;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .7rem;border-radius:999px;font-weight:500}
 .card .body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
 .card .cat{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage)}
@@ -125,6 +128,8 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.92);ba
 .card .row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:.4rem}
 .price{font-family:var(--serif);font-size:1.55rem;font-weight:700;color:var(--forest-dark)}
 .card .btn{padding:.6rem 1.3rem;min-height:42px}
+.card .actions{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.7rem}
+.card .actions .btn{padding:.6rem .5rem;width:100%}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem}
 
 /* About */
@@ -165,7 +170,7 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.92);ba
 .close:hover{background:var(--sand)}
 .modal form,.modal .done{padding:1.2rem 1.5rem 1.6rem}
 .summary{display:flex;gap:1rem;align-items:center;background:var(--white);border:1px solid var(--beige);border-radius:14px;padding:.7rem;margin-bottom:1.1rem}
-.summary img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;background:var(--beige)}
+.summary img{width:64px;height:64px;border-radius:10px;object-fit:contain;flex:none;background:var(--beige)}
 .summary .n{font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--forest-dark);line-height:1.15}
 .summary .p{color:var(--muted);font-size:.9rem}
 .field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem}
@@ -199,6 +204,52 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.92);ba
 .spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
 .loading .spinner{display:inline-block}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* Local preview box (only when opened from disk) */
+.localbox{max-width:640px;margin:0 auto 1.5rem;padding:1rem 1.2rem;border:2px dashed var(--sage);border-radius:var(--radius);background:var(--sage-soft);text-align:center}
+.localbox p{margin:.2rem 0 .7rem;font-size:.92rem;color:var(--forest-dark)}
+.localbox input{max-width:100%}
+.localbox .localmsg{margin:.7rem 0 0;font-weight:500}
+
+/* Product viewer */
+.viewer .vmodal{background:var(--cream);border-radius:22px;width:min(1040px,100%);max-height:calc(100dvh - 2rem);overflow:auto;box-shadow:var(--shadow-lg);position:relative;animation:pop .3s cubic-bezier(.2,.9,.3,1.2);display:grid;grid-template-columns:1.25fr 1fr}
+.vclose{position:absolute;top:.7rem;right:.7rem;z-index:5;background:rgba(255,253,248,.95);box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.vgallery{background:var(--beige);display:flex;flex-direction:column;min-width:0}
+.vstage{position:relative;flex:1;min-height:0}
+.vimgwrap{height:min(72dvh,640px);overflow:auto;-webkit-overflow-scrolling:touch;cursor:zoom-in;touch-action:pan-x pan-y pinch-zoom;scrollbar-width:thin}
+.vimgwrap.zoomed{cursor:zoom-out}
+.vimgwrap img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-select:none;user-select:none}
+.vimgwrap.zoomed img{width:220%;height:220%;max-width:none}
+.vnav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,253,248,.92);color:var(--forest-dark);font-size:1.8rem;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.2);display:grid;place-items:center;padding:0 0 4px}
+.vnav:hover{background:#fff}
+.vnav.prev{left:.7rem}.vnav.next{right:.7rem}
+.vnav[hidden]{display:none}
+.vtools{position:absolute;left:.7rem;bottom:.7rem;z-index:3;display:flex;gap:.5rem;align-items:center}
+.vtools button{border:0;background:rgba(255,253,248,.95);color:var(--forest-dark);font-weight:500;font-size:.85rem;padding:.5rem 1rem;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.18);min-height:40px}
+.vcount{background:rgba(47,58,44,.78);color:#fff;font-size:.78rem;padding:.3rem .7rem;border-radius:999px}
+.vthumbs{display:flex;gap:.6rem;padding:.7rem;overflow-x:auto;background:var(--sand)}
+.vthumbs:empty{display:none}
+.vthumbs button{flex:none;width:68px;height:68px;border-radius:12px;border:2px solid transparent;padding:0;background:var(--white);overflow:hidden}
+.vthumbs button img{width:100%;height:100%;object-fit:cover}
+.vthumbs button[aria-current="true"]{border-color:var(--forest)}
+.vinfo{padding:2rem 1.7rem;display:flex;flex-direction:column;gap:.5rem;justify-content:center}
+.vinfo .cat{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage)}
+.vinfo h2{font-family:var(--serif);font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.1;margin:0;color:var(--forest-dark)}
+.vinfo p{color:var(--muted);margin:.2rem 0 .6rem}
+.vinfo .price{font-size:2rem}
+.vbar{display:flex;flex-direction:column;gap:.5rem}
+.vinfo .btn{width:100%}
+.vhint{font-size:.8rem;color:var(--muted);text-align:center;margin:.3rem 0 0}
+@media(max-width:820px){
+  .viewer{padding:0;align-items:flex-end}
+  .viewer .vmodal{grid-template-columns:1fr;border-radius:22px 22px 0 0;max-height:100dvh;width:100%}
+  .vimgwrap{height:min(52dvh,460px)}
+  .vinfo{padding:1.2rem 1.2rem 0;gap:.3rem}
+  .vbar{position:sticky;bottom:0;flex-direction:row;align-items:center;justify-content:space-between;background:var(--cream);padding:.8rem 0 1rem;border-top:1px solid var(--beige);margin-top:.4rem}
+  .vinfo .vbar .btn{width:auto;flex:1;max-width:220px}
+  .vhint{order:5;padding-bottom:1rem}
+  .vnav{width:42px;height:42px}
+}
 
 /* Reveal */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
@@ -339,6 +390,29 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.92);ba
   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.3 2.2 2.300 4.200 4.500 4.500l1.200-1.200-1.800-1-.8.7c-.8-.4-1.500-1.100-1.900-1.900l.7-.8-1-1.800z" fill="currentColor" stroke="none"/></svg>
 </a>
 
+<!-- Product viewer -->
+<div class="overlay viewer" id="vOverlay">
+  <div class="vmodal" role="dialog" aria-modal="true" aria-labelledby="vTitle" id="vModal">
+    <button type="button" class="close vclose" id="vClose" aria-label="Close photo viewer">×</button>
+    <div class="vgallery">
+      <div class="vstage">
+        <div class="vimgwrap" id="vWrap"><img id="vImg" alt="" draggable="false"></div>
+        <button type="button" class="vnav prev" id="vPrev" aria-label="Previous photo">‹</button>
+        <button type="button" class="vnav next" id="vNext" aria-label="Next photo">›</button>
+        <div class="vtools"><button type="button" id="vZoom" aria-pressed="false">Zoom in</button><span class="vcount" id="vCount" aria-live="polite"></span></div>
+      </div>
+      <div class="vthumbs" id="vThumbs" role="group" aria-label="Product photos"></div>
+    </div>
+    <div class="vinfo">
+      <div class="cat" id="vCat"></div>
+      <h2 id="vTitle"></h2>
+      <p id="vDesc"></p>
+      <div class="vbar"><span class="price" id="vPrice"></span><button type="button" class="btn btn-primary" id="vBuy">Buy Now</button></div>
+      <p class="vhint">Tap the photo to zoom. Swipe or use the arrows for more photos.</p>
+    </div>
+  </div>
+</div>
+
 <!-- Order modal -->
 <div class="overlay" id="overlay">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="modal">
@@ -397,14 +471,25 @@ const CONFIG = {
   brand: { name: "Kreative Roots", by: "BY RICHA", tagline: "Simple. Elegant, Uniquely Yours." },
 
   contact: {
-    phoneDisplay:   "+91 98765 43210",   // shown on the site
-    phoneDial:      "+919876543210",     // used for tap-to-call (with country code)
-    whatsappNumber: "919876543210",      // digits only, country code first, no + or spaces
+    phoneDisplay:   "+91 8800485004",   // shown on the site
+    phoneDial:      "+918800485004",     // used for tap-to-call (with country code)
+    whatsappNumber: "918800485004",      // digits only, country code first, no + or spaces
     email:          "hello@kreativeroots.in",
-    instagram:      ""                   // e.g. "https://instagram.com/yourhandle" (leave "" to hide)
+    instagram:      "https://www.instagram.com/kreative_roots_by_richa?fqnt=dWc0djZwcDV0Mjcz"                   // e.g. "https://instagram.com/yourhandle" (leave "" to hide)
   },
 
   currency: "₹",
+
+  /* PRODUCT SHEET (easy way to manage products, no coding needed)
+     1. In Google Sheets / Excel: File > Download > CSV, and save it as  products.csv
+     2. Put products.csv in the SAME folder as this index.html (upload both to your hosting).
+     3. Put your product photos in a folder called  images  (next to index.html)
+        and write only the file name in the sheet, e.g.  diya1.jpg
+        (a Google Drive "Anyone with the link" photo link or any https:// image link also works).
+     csvUrl : "products.csv"  (file next to index.html)  OR a Google Sheets "Publish to web" CSV link (https://...)
+              OR "" to use the built-in PRODUCTS list below.
+     imageFolder : folder that holds the photos named in the sheet. */
+  sheet: { csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ_REv6tfOlerLCo1goJfxDMQ2H2T-3g9yBaDExcE3w2zE32lk-eF6HdOKCsfYTrWdOPKqxt4hL5_qq/pub?gid=0&single=true&output=csv", imageFolder: "images/" },
 
   /* ORDER DELIVERY
      endpoint : your REST API / webhook URL that accepts a POST.
@@ -421,7 +506,8 @@ const CONFIG = {
   }
 };
 
-/* PRODUCTS: add, remove or edit items. "image" can be a file path/URL, or "" for a neat placeholder.
+/* PRODUCTS: add, remove or edit items. "image" is the main photo (file path/URL, or "" for a neat placeholder).
+   Optional "images": ["a.jpg","b.jpg"] adds more photos; customers can open them in the full-screen viewer.
    badge is optional. category creates the filter chips automatically. id must be unique. */
 const PRODUCTS = [
   { id: "d01", name: "Hand-painted Terracotta Diya Set (6)", price: 349, category: "Diyas",        image: "", badge: "Bestseller", description: "Six hand-painted earthy diyas with gold detailing." },
@@ -477,15 +563,195 @@ const PRODUCTS = [
     } else {
       art = '<circle cx="200" cy="200" r="80" fill="none" stroke="' + c[1] + '" stroke-width="6"/><circle cx="200" cy="200" r="52" fill="none" stroke="#b98c5a" stroke-width="5"/><circle cx="200" cy="200" r="22" fill="' + c[1] + '"/>';
     }
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="#faf6ee"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><path d="M30 60c40-30 70-10 80 30-40 10-70 0-80-30zM370 340c-40 30-70 10-80-30 40-10 70 0 80 30z" fill="' + c[1] + '" opacity=".25"/>' + art + '</svg>';
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="#faf6ee"/></linearGradient></defs><rect width="400" height="500" fill="url(#g)"/><path d="M30 60c40-30 70-10 80 30-40 10-70 0-80-30zM370 340c-40 30-70 10-80-30 40-10 70 0 80 30z" fill="' + c[1] + '" opacity=".25"/><g transform="translate(0 50)">' + art + '</g></svg>';
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
   function imgFor(p) { return p.image ? p.image : placeholder(p); }
+  /* all photos for a product: main "image" first, then optional "images": [...] */
+  function galleryFor(p) {
+    var list = [];
+    if (p.image) list.push(p.image);
+    if (Array.isArray(p.images)) p.images.forEach(function (u) { if (u && list.indexOf(u) === -1) list.push(u); });
+    return list.length ? list : [placeholder(p)];
+  }
 
   /* ---------- Catalog ---------- */
   var activeCat = "All";
+  var catalog = Array.isArray(PRODUCTS) ? PRODUCTS : [];
+  var loadError = false;
+
+  /* ---------- Google Sheet -> products ---------- */
+  var CACHE_PREFIX = "kr_catalog_v2:";
+  function readCache(key) { try { var v = JSON.parse(localStorage.getItem(CACHE_PREFIX + key)); return Array.isArray(v) && v.length ? v : null; } catch (e) { return null; } }
+  function writeCache(key, list) { try { localStorage.setItem(CACHE_PREFIX + key, JSON.stringify(list)); } catch (e) { /* storage unavailable: fine */ } }
+
+  function detectDelimiter(text) {
+    var first = String(text).split(/\r?\n/)[0] || "", best = ",", max = -1;
+    [",", ";", "\t"].forEach(function (d) { var n = first.split(d).length; if (n > max) { max = n; best = d; } });
+    return best;
+  }
+  function parseCSV(text) {
+    var rows = [], row = [], cell = "", q = false, i = 0, c;
+    text = String(text).replace(/^\uFEFF/, "");
+    var delim = detectDelimiter(text);
+    for (; i < text.length; i++) {
+      c = text.charAt(i);
+      if (q) {
+        if (c === '"') { if (text.charAt(i + 1) === '"') { cell += '"'; i++; } else q = false; }
+        else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === delim) { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text.charAt(i + 1) === "\n") i++;
+        row.push(cell); cell = ""; rows.push(row); row = [];
+      } else cell += c;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  /* Turns whatever is typed in a Photo cell into an address the browser can load:
+     - Google Drive share link  -> viewable image link
+     - https:// link            -> unchanged
+     - just a file name (diya1.jpg) -> imageFolder + file name
+     - a full computer path (C:\\Users\\...\\diya1.jpg) -> imageFolder + the file name at its end */
+  function fixImageUrl(u) {
+    u = String(u || "").trim().replace(/^["'\u201C\u2018]+|["'\u201D\u2019]+$/g, "").trim();
+    if (!u) return "";
+    var m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?(?:[^#]*&)?id=([\w-]+)/) || u.match(/docs\.google\.com\/uc\?(?:[^#]*&)?id=([\w-]+)/);
+    if (m) return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w1400";
+    if (/^(https?:)?\/\//i.test(u) || /^data:image\//i.test(u)) return u;
+    var folder = String((CONFIG.sheet && CONFIG.sheet.imageFolder) || "").replace(/\\/g, "/");
+    if (folder && folder.charAt(folder.length - 1) !== "/") folder += "/";
+    var path = u.replace(/\\/g, "/");
+    if (/^[a-zA-Z]:\//.test(path) || /^file:/i.test(path) || path.charAt(0) === "/") path = path.split("/").pop();
+    path = path.replace(/^\.\//, "");
+    if (path.indexOf("/") === -1) path = folder + path;
+    return path.indexOf("%") === -1 ? encodeURI(path) : path;
+  }
+  /* second chance for Google Drive photos if the first address is refused */
+  function altUrl(src) {
+    var m = String(src || "").match(/drive\.google\.com\/thumbnail\?id=([\w-]+)/);
+    return m ? "https://lh3.googleusercontent.com/d/" + m[1] + "=w1400" : "";
+  }
+  /* sets an image and falls back (alt link, then the drawn placeholder) if it cannot be loaded */
+  function setImg(img, src, p) {
+    var tried = false;
+    img.onerror = function () {
+      var alt = tried ? "" : altUrl(src);
+      tried = true;
+      if (alt) { img.src = alt; return; }
+      img.onerror = null; img.src = placeholder(p);
+    };
+    img.src = src;
+  }
+
+  function parseProducts(csv) {
+    var rows = parseCSV(csv).filter(function (r) { return r.some(function (x) { return String(x).trim() !== ""; }); });
+    if (rows.length < 2) return [];
+    var norm = function (h) { return String(h).toLowerCase().replace(/[^a-z0-9]/g, ""); };
+    var head = rows[0].map(norm);
+    var col = function () {
+      for (var a = 0; a < arguments.length; a++) { var k = head.indexOf(arguments[a]); if (k > -1) return k; }
+      return -1;
+    };
+    var cName = col("name", "productname", "product", "title"), cPrice = col("price", "rate", "mrp", "amount"),
+        cCat = col("category", "type"), cDesc = col("description", "details", "about"), cBadge = col("badge", "tag", "label"),
+        cAvail = col("available", "instock", "stock", "availability");
+    var cPhotos = [];
+    ["photo1", "image1", "photo", "image"].forEach(function (k) { var i = head.indexOf(k); if (i > -1 && cPhotos.indexOf(i) === -1 && !cPhotos.length) cPhotos.push(i); });
+    for (var n = 2; n <= 8; n++) { var pi = col("photo" + n, "image" + n); if (pi > -1) cPhotos.push(pi); }
+    if (cName < 0 || cPrice < 0) return [];
+    var seen = {}, out = [];
+    rows.slice(1).forEach(function (r, idx) {
+      var name = String(r[cName] || "").trim();
+      var price = parseFloat(String(r[cPrice] || "").replace(/[^0-9.]/g, ""));
+      if (!name || !isFinite(price) || price <= 0) return;
+      var photos = cPhotos.map(function (i) { return fixImageUrl(r[i]); }).filter(Boolean);
+      var av = cAvail > -1 ? String(r[cAvail] || "").trim().toLowerCase() : "";
+      var id = "s" + (idx + 1) + "-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 30);
+      if (seen[id]) id += "-" + idx; seen[id] = 1;
+      out.push({
+        id: id, name: name, price: price,
+        category: cCat > -1 ? String(r[cCat] || "").trim() : "",
+        image: photos[0] || "", images: photos.slice(1),
+        description: cDesc > -1 ? String(r[cDesc] || "").trim() : "",
+        badge: cBadge > -1 ? String(r[cBadge] || "").trim() : "",
+        soldOut: ["no", "n", "false", "0", "sold out", "soldout", "out of stock", "nahi", "nahin"].indexOf(av) > -1
+      });
+    });
+    return out;
+  }
+
+  function decodeCSV(buf) {
+    try { return new TextDecoder("utf-8", { fatal: true }).decode(buf); }
+    catch (e) { try { return new TextDecoder("windows-1252").decode(buf); } catch (e2) { return ""; } }
+  }
+  function applyList(list, key, fromCache) {
+    loadError = false; catalog = list;
+    if (!fromCache && key) writeCache(key, list);
+    if (activeCat !== "All" && !list.some(function (p) { return (p.category || "Other") === activeCat; })) activeCat = "All";
+    renderFilters(); renderGrid();
+  }
+
+  /* Opened by double-clicking index.html: browsers do not let a page read a file from disk,
+     so show a small "choose products.csv" box for previewing. It never appears on a live website. */
+  function showLocalPicker(fileName) {
+    var grid = $("grid");
+    var box = document.createElement("div"); box.className = "localbox";
+    var t = document.createElement("p");
+    t.textContent = "Preview mode (opened from your computer): choose your " + fileName + " file to see your products here. On your live website this step is automatic.";
+    var inp = document.createElement("input"); inp.type = "file"; inp.accept = ".csv,text/csv"; inp.setAttribute("aria-label", "Choose products CSV file");
+    var msg = document.createElement("p"); msg.className = "localmsg"; msg.setAttribute("role", "status");
+    inp.addEventListener("change", function () {
+      var f = inp.files && inp.files[0]; if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () {
+        var list = parseProducts(decodeCSV(fr.result));
+        if (!list.length) { msg.textContent = "No products found. Check that the first row has Name and Price, and that rows have a name and a price."; return; }
+        msg.textContent = "Loaded " + list.length + " products from " + f.name + ".";
+        applyList(list, "", true);
+      };
+      fr.onerror = function () { msg.textContent = "Could not read that file. Please try again."; };
+      fr.readAsArrayBuffer(f);
+    });
+    box.appendChild(t); box.appendChild(inp); box.appendChild(msg);
+    grid.parentNode.insertBefore(box, grid);
+  }
+
+  function loadCatalog() {
+    var url = String((CONFIG.sheet && CONFIG.sheet.csvUrl) || "").trim().replace(/^["']|["']$/g, "");
+    if (!url) { catalog = Array.isArray(PRODUCTS) ? PRODUCTS : []; renderFilters(); renderGrid(); return Promise.resolve(); }
+    var remote = /^https?:\/\//i.test(url);
+    if (location.protocol === "file:" && !remote) {
+      catalog = []; showGridMessage("Choose your products file above to preview your products.");
+      showLocalPicker(url.split(/[\\/]/).pop());
+      return Promise.resolve();
+    }
+    var cached = readCache(url);
+    if (cached) { applyList(cached, url, true); }
+    else { catalog = []; showGridMessage("Loading our collection..."); }
+    var target = url.replace(/\\/g, "/");
+    if (remote) target += (target.indexOf("?") > -1 ? "&" : "?") + "_=" + Date.now();
+    return fetch(target, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
+      .then(function (buf) {
+        var list = parseProducts(decodeCSV(buf));
+        if (!list.length) throw new Error("no products");
+        if (JSON.stringify(list) !== JSON.stringify(cached)) applyList(list, url, false);
+        else loadError = false;
+      })
+      .catch(function () {
+        if (!cached) { loadError = true; catalog = []; renderFilters(); renderGrid(); }
+      });
+  }
+  function showGridMessage(msg) {
+    var grid = $("grid"); grid.textContent = "";
+    var e = document.createElement("p"); e.className = "empty"; e.textContent = msg; grid.appendChild(e);
+  }
+
   function validProducts() {
-    return (Array.isArray(PRODUCTS) ? PRODUCTS : []).filter(function (p) {
+    return (Array.isArray(catalog) ? catalog : []).filter(function (p) {
       return p && p.id && p.name && isFinite(Number(p.price));
     });
   }
@@ -506,19 +772,24 @@ const PRODUCTS = [
     var grid = $("grid"); grid.textContent = "";
     var list = validProducts().filter(function (p) { return activeCat === "All" || (p.category || "Other") === activeCat; });
     if (!list.length) {
-      var e = document.createElement("p"); e.className = "empty"; e.textContent = "New creations coming soon. Message us on WhatsApp for custom orders!";
+      var e = document.createElement("p"); e.className = "empty"; e.textContent = loadError ? "We couldn't load the collection right now. Please refresh, or message us on WhatsApp." : "New creations coming soon. Message us on WhatsApp for custom orders!";
       grid.appendChild(e); return;
     }
     list.forEach(function (p, i) {
       var card = document.createElement("article"); card.className = "card reveal";
       card.style.transitionDelay = Math.min(i * 60, 300) + "ms";
 
-      var wrap = document.createElement("div"); wrap.className = "img";
+      var wrap = document.createElement("button"); wrap.type = "button"; wrap.className = "img";
+      wrap.setAttribute("aria-label", "View full photos of " + p.name);
       var img = document.createElement("img");
-      img.src = imgFor(p); img.alt = p.name; img.loading = "lazy"; img.decoding = "async"; img.width = 400; img.height = 400;
-      img.addEventListener("error", function () { if (img.dataset.fb) return; img.dataset.fb = "1"; img.src = placeholder(p); });
+      img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.width = 400; img.height = 500;
+      setImg(img, imgFor(p), p);
       wrap.appendChild(img);
       if (p.badge) { var bd = document.createElement("span"); bd.className = "badge"; bd.textContent = p.badge; wrap.appendChild(bd); }
+      var nPhotos = galleryFor(p).length;
+      if (nPhotos > 1) { var pc = document.createElement("span"); pc.className = "photo-count"; pc.textContent = nPhotos + " photos"; wrap.appendChild(pc); }
+      var chip = document.createElement("span"); chip.className = "view-chip"; chip.textContent = "\uD83D\uDD0D View"; wrap.appendChild(chip);
+      wrap.addEventListener("click", function () { openViewer(p, wrap); });
 
       var body = document.createElement("div"); body.className = "body";
       var cat = document.createElement("div"); cat.className = "cat"; cat.textContent = p.category || "";
@@ -526,11 +797,16 @@ const PRODUCTS = [
       var d = document.createElement("p"); d.className = "desc"; d.textContent = p.description || "";
       var row = document.createElement("div"); row.className = "row";
       var pr = document.createElement("span"); pr.className = "price"; pr.textContent = money(p.price);
-      var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-primary"; btn.textContent = "Buy Now";
-      btn.setAttribute("aria-label", "Buy " + p.name);
-      btn.addEventListener("click", function () { openOrder(p, btn); });
-      row.appendChild(pr); row.appendChild(btn);
-      body.appendChild(cat); body.appendChild(h); body.appendChild(d); body.appendChild(row);
+      row.appendChild(pr);
+      var acts = document.createElement("div"); acts.className = "actions";
+      var vb = document.createElement("button"); vb.type = "button"; vb.className = "btn btn-outline"; vb.textContent = "View Photos";
+      vb.setAttribute("aria-label", "View photos of " + p.name);
+      vb.addEventListener("click", function () { openViewer(p, vb); });
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-primary";
+      if (p.soldOut) { btn.textContent = "Sold Out"; btn.disabled = true; }
+      else { btn.textContent = "Buy Now"; btn.setAttribute("aria-label", "Buy " + p.name); btn.addEventListener("click", function () { openOrder(p, btn); }); }
+      acts.appendChild(vb); acts.appendChild(btn);
+      body.appendChild(cat); body.appendChild(h); body.appendChild(d); body.appendChild(row); body.appendChild(acts);
       card.appendChild(wrap); card.appendChild(body);
       grid.appendChild(card);
       observe(card);
@@ -587,8 +863,7 @@ const PRODUCTS = [
     $("mTitle").textContent = "Place your order";
     $("sName").textContent = p.name;
     $("sPrice").textContent = money(p.price) + " each";
-    var im = $("sImg"); im.src = imgFor(p);
-    im.onerror = function () { im.onerror = null; im.src = placeholder(p); };
+    setImg($("sImg"), imgFor(p), p);
     $("fQty").value = 1; updateTotal();
     setLoading(false);
     overlay.classList.add("show"); document.body.classList.add("locked");
@@ -718,10 +993,96 @@ const PRODUCTS = [
     showDone(payload, url);
   });
 
+  /* ---------- Product photo viewer ---------- */
+  var vOverlay = $("vOverlay"), vModal = $("vModal"), vWrap = $("vWrap"), vImg = $("vImg");
+  var vProduct = null, vPhotos = [], vIndex = 0, vZoomed = false, vFocus = null;
+
+  function setZoom(on, fx, fy) {
+    vZoomed = !!on;
+    vWrap.classList.toggle("zoomed", vZoomed);
+    $("vZoom").textContent = vZoomed ? "Zoom out" : "Zoom in";
+    $("vZoom").setAttribute("aria-pressed", String(vZoomed));
+    if (vZoomed) {
+      fx = fx == null ? 0.5 : fx; fy = fy == null ? 0.5 : fy;
+      vWrap.scrollLeft = Math.max(0, fx * vWrap.scrollWidth - vWrap.clientWidth / 2);
+      vWrap.scrollTop = Math.max(0, fy * vWrap.scrollHeight - vWrap.clientHeight / 2);
+    } else { vWrap.scrollLeft = 0; vWrap.scrollTop = 0; }
+  }
+  function showPhoto(i) {
+    if (!vPhotos.length) return;
+    vIndex = (i + vPhotos.length) % vPhotos.length;
+    setZoom(false);
+    setImg(vImg, vPhotos[vIndex], vProduct);
+    vImg.alt = vProduct.name + " - photo " + (vIndex + 1) + " of " + vPhotos.length;
+    $("vCount").textContent = (vIndex + 1) + " / " + vPhotos.length;
+    $("vCount").style.display = vPhotos.length > 1 ? "" : "none";
+    $("vPrev").hidden = $("vNext").hidden = vPhotos.length < 2;
+    Array.prototype.forEach.call($("vThumbs").children, function (b, k) { b.setAttribute("aria-current", String(k === vIndex)); });
+  }
+  function openViewer(p, trigger) {
+    vProduct = p; vFocus = trigger || document.activeElement; vPhotos = galleryFor(p);
+    $("vCat").textContent = p.category || "";
+    $("vTitle").textContent = p.name;
+    $("vDesc").textContent = p.description || "";
+    $("vPrice").textContent = money(p.price);
+    $("vBuy").disabled = !!p.soldOut; $("vBuy").textContent = p.soldOut ? "Sold Out" : "Buy Now";
+    var th = $("vThumbs"); th.textContent = "";
+    if (vPhotos.length > 1) {
+      vPhotos.forEach(function (u, k) {
+        var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Show photo " + (k + 1));
+        var im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; setImg(im, u, p);
+        b.appendChild(im); b.addEventListener("click", function () { showPhoto(k); }); th.appendChild(b);
+      });
+    }
+    showPhoto(0);
+    vOverlay.classList.add("show"); document.body.classList.add("locked");
+    setTimeout(function () { $("vClose").focus(); }, 40);
+  }
+  function closeViewer(restoreFocus) {
+    vOverlay.classList.remove("show");
+    if (!overlay.classList.contains("show")) document.body.classList.remove("locked");
+    setZoom(false);
+    if (restoreFocus !== false && vFocus && typeof vFocus.focus === "function") vFocus.focus();
+  }
+  $("vClose").addEventListener("click", function () { closeViewer(); });
+  vOverlay.addEventListener("mousedown", function (e) { if (e.target === vOverlay) closeViewer(); });
+  $("vPrev").addEventListener("click", function () { showPhoto(vIndex - 1); });
+  $("vNext").addEventListener("click", function () { showPhoto(vIndex + 1); });
+  $("vZoom").addEventListener("click", function () { setZoom(!vZoomed); });
+  vWrap.addEventListener("click", function (e) {
+    var r = vWrap.getBoundingClientRect();
+    if (vZoomed) setZoom(false);
+    else setZoom(true, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+  });
+  $("vBuy").addEventListener("click", function () {
+    var p = vProduct, back = vFocus;
+    closeViewer(false);
+    openOrder(p, back);
+  });
+  var tX = null, tY = null;
+  vWrap.addEventListener("touchstart", function (e) { if (vZoomed || e.touches.length !== 1) { tX = null; return; } tX = e.touches[0].clientX; tY = e.touches[0].clientY; }, { passive: true });
+  vWrap.addEventListener("touchend", function (e) {
+    if (tX === null || vZoomed) return;
+    var dx = e.changedTouches[0].clientX - tX, dy = e.changedTouches[0].clientY - tY; tX = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { showPhoto(vIndex + (dx < 0 ? 1 : -1)); e.preventDefault(); }
+  }, { passive: false });
+  document.addEventListener("keydown", function (e) {
+    if (!vOverlay.classList.contains("show")) return;
+    if (e.key === "Escape") { closeViewer(); return; }
+    if (e.key === "ArrowLeft") { showPhoto(vIndex - 1); return; }
+    if (e.key === "ArrowRight") { showPhoto(vIndex + 1); return; }
+    if (e.key === "Tab") {
+      var f = Array.prototype.filter.call(vModal.querySelectorAll("button:not([hidden]):not([disabled])"), function (el) { return el.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
   /* ---------- Init ---------- */
   applyConfig();
-  renderFilters();
-  renderGrid();
+  loadCatalog();
   document.querySelectorAll(".reveal").forEach(function (el) { if (!el.classList.contains("card")) observe(el); });
 })();
 </script>
